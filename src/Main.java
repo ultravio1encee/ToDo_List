@@ -10,6 +10,7 @@ public class Main {
         if (args.length==0) {
             showMenu();
         } else if (args[0].equalsIgnoreCase("add")&&args.length>=2) {
+            //объединение всех аргументов в одну строку, начиная со второго, чтобы можно было добавлять задачи с пробелами
             StringBuilder taskText = new StringBuilder();
             for (int i=1; i<args.length; i++) {
                 taskText.append(args[i]).append(" ");
@@ -75,6 +76,7 @@ public class Main {
         if (taskList.isEmpty()) {
             System.out.println("Список задач пуст.");
         } else {
+            //каждая задача выводится с номером, начиная с 1
             for (int i=0; i<taskList.size(); i++) {
                 System.out.println(TaskUtils.formatTask(taskList.get(i),i+1));
             }
@@ -124,6 +126,7 @@ public class Main {
 
             try {
                 int index = Integer.parseInt(choice)-1;
+                //проверка, попадает ли индекс в допустимые приоритеты
                 if (index>=0&&index<Constants.PRIORITIES.length) {
                     return Constants.PRIORITIES[index];
                 } else {
@@ -143,6 +146,7 @@ public class Main {
             System.out.print("Введите номер выполненной задачи: ");
             int index=Integer.parseInt(scanner.nextLine())-1;
 
+            //защита от выхода за границы списка
             if (index>=0 && index<taskList.size()) {
                 taskList.get(index).setDone(true);
                 FileManager.saveTasks(taskList);
@@ -261,7 +265,7 @@ public class Main {
             System.out.println("Список задач пуст. Сортировка невозможна.");
             return;
         }
-
+        //сортируем задачи по сроку выполнения, возвращается новый отсортированный список
         taskList = TaskUtils.sortByDueDate(taskList);
         FileManager.saveTasks(taskList);
         System.out.println("Задачи отсортированы по сроку выполнения.");
@@ -286,6 +290,7 @@ public class Main {
             System.out.print("Введите текст для поиска: ");
             String searchText = scanner.nextLine().toLowerCase();
 
+            //поиск без учета регистра букв
             for (Task task : taskList) {
                 if (task.getName().toLowerCase().contains(searchText)) {
                     results.add(task);
@@ -294,6 +299,7 @@ public class Main {
         } else if (choice.equals("2")) {
             String targetPriority = selectPriorityForSearch();
             if (targetPriority != null) {
+                //получаем только те задачи, у которых приоритет совпадает с выбранным
                 results = TaskUtils.getTasksByPriority(taskList,targetPriority);
             }
         } else {
